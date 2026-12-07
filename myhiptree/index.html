@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>myhiptree — Hobbies, Interests &amp; Passions</title>
+  <meta name="description" content="Plant an interest, grow it into a hobby, watch it bloom into a passion. myhiptree is coming soon.">
+  <meta name="theme-color" content="#1a0f2e">
+  <meta property="og:title" content="myhiptree — Plant an interest. Watch it bloom.">
+  <meta property="og:description" content="A home for your Hobbies, Interests and Passions. Roots, branches, blossoms.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- atmosphere -->
+  <div class="sky"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <!-- the tree: roots = interests, branches = hobbies, blossoms = passions (built in app.js) -->
+  <svg id="tree" class="tree" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="flower">
+        <g fill="var(--p, #ffc4d6)">
+          <path d="M0 0C-10-5-11-19-5-24L0-19.5L5-24C11-19 10-5 0 0Z"/>
+          <path d="M0 0C-10-5-11-19-5-24L0-19.5L5-24C11-19 10-5 0 0Z" transform="rotate(72)"/>
+          <path d="M0 0C-10-5-11-19-5-24L0-19.5L5-24C11-19 10-5 0 0Z" transform="rotate(144)"/>
+          <path d="M0 0C-10-5-11-19-5-24L0-19.5L5-24C11-19 10-5 0 0Z" transform="rotate(216)"/>
+          <path d="M0 0C-10-5-11-19-5-24L0-19.5L5-24C11-19 10-5 0 0Z" transform="rotate(288)"/>
+        </g>
+        <circle r="5" fill="#ff7aa5" opacity=".5"/>
+        <g stroke="#e0507f" stroke-width=".9" stroke-linecap="round" fill="#f6c36a">
+          <path d="M0 0L0-8"/><path d="M0 0L7.6-2.5"/><path d="M0 0L4.7 6.5"/><path d="M0 0L-4.7 6.5"/><path d="M0 0L-7.6-2.5"/>
+          <circle cx="0" cy="-8" r="1.2" stroke="none"/><circle cx="7.6" cy="-2.5" r="1.2" stroke="none"/><circle cx="4.7" cy="6.5" r="1.2" stroke="none"/><circle cx="-4.7" cy="6.5" r="1.2" stroke="none"/><circle cx="-7.6" cy="-2.5" r="1.2" stroke="none"/>
+        </g>
+      </g>
+      <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--soil-top)"/>
+        <stop offset="1" stop-color="var(--soil-bot)"/>
+      </linearGradient>
+    </defs>
+
+    <g id="ground">
+      <ellipse cx="600" cy="652" rx="1500" ry="26" fill="var(--hill)"/>
+      <rect x="-3000" y="640" width="7200" height="600" fill="url(#soilGrad)"/>
+      <rect x="-3000" y="638" width="7200" height="3" fill="var(--ground-edge)"/>
+    </g>
+    <g id="roots" class="layer l-roots"></g>
+    <g id="branches" class="layer l-branches"></g>
+    <g id="blooms" class="layer l-blooms"></g>
+    <g id="marks" class="marks"></g>
+  </svg>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="top">
+      <a class="wordmark" href="/" aria-label="myhiptree">my<span class="hip">hip</span>tree</a>
+      <span class="tag">Hobbies &middot; Interests &middot; Passions</span>
+    </header>
+
+    <main class="hero">
+      <h1>Plant an interest.<br><em>Watch it bloom.</em></h1>
+      <p class="lede">myhiptree is a home for your Hobbies, Interests and Passions. Share what you&rsquo;re curious about, turn it into a practice, and let it grow into the thing you love.</p>
+      <p class="status"><span class="dot"></span>Coming soon</p>
+
+      <ul class="legend" aria-label="How a tree grows">
+        <li><button type="button" data-layer="roots" aria-pressed="false">
+          <i class="sw sw-root"></i>
+          <span class="t"><b>Interests</b><small>the roots</small></span>
+          <span class="d">Where it starts. Anything you&rsquo;re curious about.</span>
+        </button></li>
+        <li><button type="button" data-layer="branches" aria-pressed="false">
+          <i class="sw sw-branch"></i>
+          <span class="t"><b>Hobbies</b><small>the branches</small></span>
+          <span class="d">What you return to, again and again.</span>
+        </button></li>
+        <li><button type="button" data-layer="blooms" aria-pressed="false">
+          <i class="sw sw-bloom"></i>
+          <span class="t"><b>Passions</b><small>the blossoms</small></span>
+          <span class="d">When it becomes part of who you are.</span>
+        </button></li>
+      </ul>
+    </main>
+
+    <section class="daily" aria-labelledby="daily-h">
+      <p class="date"><span id="daily-h">Today&rsquo;s growth path</span> &middot; <span id="date"></span></p>
+      <ol class="path">
+        <li><small>Interest</small><b id="g-interest">&nbsp;</b></li>
+        <li><small>Hobby</small><b id="g-hobby">&nbsp;</b></li>
+        <li><small>Passion</small><b id="g-passion">&nbsp;</b></li>
+      </ol>
+      <p class="note" id="g-note"></p>
+    </section>
+
+    <footer class="site"><span>myhiptree.com</span> &middot; a new growth path every day</footer>
+  </div>
+
+  <noscript><p style="position:relative;text-align:center;padding:1rem">Please enable JavaScript to see the tree grow.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
